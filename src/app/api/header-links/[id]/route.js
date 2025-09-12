@@ -5,6 +5,7 @@ import { db } from "@/lib/db"; // your pooled MySQL utils
 
 export async function PATCH(request, { params }) {
   try {
+    // const { params } = context; 
     const body = await request.json();
     const { is_visible, label } = body; // only process provided fields
 

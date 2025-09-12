@@ -56,6 +56,7 @@
 
 "use client";
 
+import Swal from 'sweetalert2';
 import { useState } from "react";
 import { Switch, Modal, Input } from "antd";
 import { MdOutlineEditNote } from "react-icons/md";
@@ -85,6 +86,25 @@ export default function MenuCard({ section }) {
       console.error("Toggle failed:", err);
     }
   };
+
+
+  const handleToggleConfirm = async (id, current, label) => {
+      const result = await Swal.fire({
+        title: `Are you sure you want to ${current ? 'hide' : 'show'} "${label}"?`,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Yes, confirm',
+        cancelButtonText: 'Cancel',
+        customClass: {
+          title: 'swal-title-md', // optional class
+        }
+      });
+
+      if (result.isConfirmed) {
+        toggleVisibility(id, current);
+      }
+    };
+
 
   const openEdit = (link) => {
     setEditingLink(link);
@@ -137,7 +157,8 @@ export default function MenuCard({ section }) {
                             <div className="d-flex gap-2 purpleColor" style={{ width: "110px" }}>
                             <Switch
                                 checked={link.is_visible}
-                                onChange={() => toggleVisibility(link.id, link.is_visible)}
+                                // onChange={() => toggleVisibility(link.id, link.is_visible)}
+                                 onChange={() => handleToggleConfirm(link.id, link.is_visible, link.label)}
                             />
                             <span style={{ fontSize: "14px", fontWeight: "500" }}>
                                 {link.is_visible ? "Show" : "Hide"}

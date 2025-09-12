@@ -168,6 +168,7 @@
 //     )
 // }
 // export default Footer;
+
 'use client'
 
 import { useEffect, useState } from 'react';

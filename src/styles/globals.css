@@ -1213,6 +1213,10 @@ button:focus{
 .ck-editor__editable{
   min-height: 200px;
 }
+.swal-title-md{
+  font-size: 18px !important;
+  color: #2B1E40;
+}
 
 /********************************************************************** media query start *******************************************************************/
 
@@ -1404,7 +1408,7 @@ p{margin-bottom: 0px }
       padding-top: 0px !important;
       width: 100%;
       display: flex !important;
-      justify-content: end !important;
+      justify-content: flex-end !important;
     }
  
 

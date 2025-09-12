@@ -1,47 +1,8 @@
 
-// import { db } from '@/lib/db';
 
-// export async function POST(request) {
-//   const {
-//     title,
-//     slug,
-//     metaTitle,
-//     metaDescription,
-//     banner,
-//     content,
-//     menuPosition,
-//     footerOptions
-//   } = await request.json();
-
-//   await db.execute(
-//     `INSERT INTO pages
-//      (title, slug, meta_title, meta_description, banner, content, menu_position, footer_navigation, footer_solution, footer_aboutus)
-//      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-//     [
-//       title,
-//       slug,
-//       metaTitle,
-//       metaDescription,
-//       banner,
-//       content,
-//       menuPosition,
-//       footerOptions.footerNavigation,
-//       footerOptions.footerSolution,
-//       footerOptions.footerAboutus
-//     ]
-//   );  
-//   return new Response(JSON.stringify({ success: true }), { status: 200 });
-// }
-
-// export async function GET() {
-//   const [pages] = await db.query('SELECT slug, title, menu_position FROM pages');
-//   return new Response(JSON.stringify({ pages }), { status: 200 });
-// }
- 
-// /app/api/pages/[slug]/route.js
+// /app/api/page/[slug]/route.js
 
 import { db } from '@/lib/db';
-
 export async function GET(_, { params }) {
   const slug = params.slug;
   try {

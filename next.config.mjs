@@ -10,8 +10,22 @@
 
 // export default nextConfig;
 
+// const nextConfig = {
+//   images: { unoptimized: true },
+// };
+
+// export default nextConfig;
+
+import { dirname } from 'path';
+import { fileURLToPath } from 'url';
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+
 const nextConfig = {
-  images: { unoptimized: true },
+  images: {
+    unoptimized: true,
+  },
+  outputFileTracingRoot: __dirname, 
 };
 
 export default nextConfig;

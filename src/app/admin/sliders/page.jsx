@@ -1,6 +1,6 @@
 
 'use client';
-
+import Swal from 'sweetalert2';
 import React from 'react';
  import { useState } from 'react'; 
 
@@ -38,8 +38,21 @@ const Sliders = () => {
 
 
  const handleSubmit = async (e) => {
-  
     e.preventDefault();
+      const confirm = await Swal.fire({
+        title: 'Are you sure?',
+        text: `Do you want to update ${selectedSlider}?`,
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonText: 'Yes, update it',
+        cancelButtonText: 'Cancel',
+        customClass: {
+          title: 'swal-title-md', 
+        },
+      });
+
+      if (!confirm.isConfirmed) return;
+
     const formData = new FormData(e.target);
     let sliderNumber = '';
 
@@ -78,14 +91,28 @@ const Sliders = () => {
 
         const result = await res.json();
            if (result.success) {
-           alert('Great! The slider has been updated.');
+            Swal.fire({
+              icon: 'success',
+              title: 'Updated successfully!',
+              text: `The ${selectedSlider} has been updated.`,
+              timer: 2000,
+              showConfirmButton: false,
+            });
            e.target.reset();
         } else {
-             alert(result.message || 'Save failed');
+              Swal.fire({
+                icon: 'error',
+                title: 'Update failed',
+                text: result.message || 'Something went wrong.',
+              });
         }
     } catch (err) {
         console.error('Banner submit error:', err);
-        alert('Error saving banner');
+         Swal.fire({
+          icon: 'error',
+          title: 'Error',
+          text: 'Error saving banner. Please try again.',
+        });
     }
 };
 

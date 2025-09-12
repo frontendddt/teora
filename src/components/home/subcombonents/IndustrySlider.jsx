@@ -6,18 +6,18 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from 'framer-motion';
  
-import industriesimg1 from "../../../assets/homeAssets/industryImg-1.png";
-import industriesimg2 from "../../../assets/homeAssets/industryImg-2.png";
-import industriesimg3 from "../../../assets/homeAssets/industryImg-3.png";
-import industriesimg4 from "../../../assets/homeAssets/industryImg-4.png";
-import industriesimg5 from "../../../assets/homeAssets/industryImg-5.png";
+// import industriesimg1 from "../../../assets/homeAssets/industryImg-1.png";
+// import industriesimg2 from "../../../assets/homeAssets/industryImg-2.png";
+// import industriesimg3 from "../../../assets/homeAssets/industryImg-3.png";
+// import industriesimg4 from "../../../assets/homeAssets/industryImg-4.png";
+// import industriesimg5 from "../../../assets/homeAssets/industryImg-5.png";
 
 import { MdArrowBackIosNew, MdArrowForwardIos  } from "react-icons/md";
 import { useRef } from "react";
 const IndustySlider = ({fadeRight, fadeLeft}) =>{
 
 const industryImage = [
-    {image: industriesimg1},{image: industriesimg2},{image: industriesimg3},{image: industriesimg4},{image: industriesimg5},
+    {image: '/image/industryImg-1.png'},{image: '/image/industryImg-2.png'},{image: '/image/industryImg-3.png'},{image: '/image/industryImg-4.png'},{image: '/image/industryImg-5.png'},
 ]
 const sliderRef = useRef(null);
 const settings = {
@@ -43,11 +43,10 @@ const settings = {
                                      <Slider {...settings} ref={sliderRef}>
                                         {industryImage.map((elements, index) =>(
                                             <div className="position-relative" key={index}>
-                                                <Image
+                                                <img
                                                     src={elements.image}
                                                     alt="industry image 1"   
                                                     style={{width:'100%', height:'100%'}}
-                                                
                                                 /> 
                                             </div>
                                         ))} 

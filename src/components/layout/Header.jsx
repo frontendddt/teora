@@ -4,28 +4,9 @@ import Link from "next/link";
 import { FileText, Search } from 'lucide-react';
  import { TiThMenu } from "react-icons/ti";
 import { useEffect, useState } from "react";
-const Header = () =>{
-
-    // const navList = ([
-    //     { navName:'About', navLink: '/about',
-    //      id: 1,
-    //      submenu: [
-    //             { name: 'page 1', link: '/admin/add-page' },
-    //             { name: 'page 2', link: '/admin/users' },
-    //         ]
-    //     },
-    //     { navName:'Why Us', navLink: '/whyus', id: 2,
-    //          submenu: [ ]
-    //     },
-    //     { navName:'SOLAQ', navLink: '/solaq', sup:'/sup', id: 3,  submenu: [ ]},
-    //     { navName:'Solutions', navLink: '/solutions', id: 4,  submenu: [ ]},
-    //     { navName:'Contact', navLink: '/contact',
-    //          id: 5,
-    //          submenu: [ ]
-    //     },
-    //     { navName:'Awards & Media', navLink: '/awardsmedia', id: 6,  submenu: [ ]}, 
-    // ]);
-      const [navList, setNavList] = useState([]);
+const Header = () =>{ 
+    
+       const [navList, setNavList] = useState([]); 
 
         useEffect(() => {
             const fetchMenu = async () => {
@@ -40,6 +21,55 @@ const Header = () =>{
 
             fetchMenu();
         }, []);
+ 
+//   useEffect(() => {
+//     const fetchData = async () => {
+//       try {
+//         const [headerRes, pagesRes] = await Promise.all([
+//           fetch("/api/header"),
+//           fetch("/api/pages"),
+//         ]);
+
+//         const headerData = await headerRes.json();
+//         const { pages } = await pagesRes.json();
+
+//         // 1. Extract all pages with menu_position
+//         const dynamicPages = pages.filter(page => page.menu_position);
+
+//         // 2. Build enhanced menu
+//         const updatedNavList = headerData.map(item => {
+//           // Special case: mainMenu gets flat pages
+//         //   if (item.navName.toLowerCase() === "mainmenu") {
+//         //     const subFromMain = dynamicPages
+//         //       .filter(page => page.menu_position === "mainMenu")
+//         //       .map(page => ({ name: page.title, link: `/${page.slug}` }));
+
+//         //     return {
+//         //       ...item,
+//         //       submenu: [...(item.submenu || []), ...subFromMain],
+//         //     };
+//         //   }
+
+//           // For other nav items, match by menu_position
+//           const subFromPages = dynamicPages
+//             .filter(page => page.menu_position.toLowerCase() === item.navName.toLowerCase())
+//             .map(page => ({ name: page.title, link: `/${page.slug}` }));
+
+//           return {
+//             ...item,
+//             submenu: [...(item.submenu || []), ...subFromPages],
+//           };
+//         });
+
+//         setNavList(updatedNavList);
+//       } catch (err) {
+//         console.error("Header menu fetch error:", err);
+//       }
+//     };
+
+//     fetchData();
+//   }, []);
+    
  
    return(
           <header className="sticky-top m-0 tectureBg" style={{
@@ -120,7 +150,8 @@ const Header = () =>{
                                                 //         )
                                                 // )) 
                                              }
-                                             {navList.map((item) => (
+                                             {
+                                                navList.map((item) => (
                                               
                                                         item.submenu?.length > 0 ? (
                                                             <li className={`nav-item dropdown dropdown_hover`} key={item.id}>

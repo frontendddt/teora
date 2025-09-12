@@ -58,7 +58,7 @@ import CredentialsProvider from 'next-auth/providers/credentials';
 import bcrypt from 'bcryptjs';
 import { db } from '@/lib/db'; // ✅ Correct named import
 
-const authOptions = {
+export  const authOptions = {
   providers: [
     CredentialsProvider({
       name: 'Credentials',

@@ -104,7 +104,7 @@
 // };
 
 "use client";
-
+import Swal from 'sweetalert2';
 import { useState } from "react";
 import { MdOutlineEditNote } from "react-icons/md";
 import { RiDeleteBin6Line } from "react-icons/ri";
@@ -117,7 +117,6 @@ export default function HeaderMenu({ sections }) {
 
   const toggleVisibility = async (id, current) => {
     const newVisible = !current;
-
     try{
 
      const res = await fetch(`/api/header-links/${id}`, {
@@ -140,14 +139,31 @@ export default function HeaderMenu({ sections }) {
                 }
           )
         );
-          
 
     }catch(err){
       console.error(err);
     } 
- 
-
   };
+
+
+  //handleToggleConfirm toggle functions
+  const handleToggleConfirm = async (id, current, label) => {
+    const result = await Swal.fire({
+      title: `Are you sure you want to ${current ? 'hide' : 'show'} "${label}"?`,
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonText: 'Yes, confirm',
+      cancelButtonText: 'Cancel',
+      customClass: {
+        title: 'swal-title-md',
+      }
+    });
+
+    if (result.isConfirmed) {
+      toggleVisibility(id, current);
+    }
+  };
+
 
   const openEdit = (link) => {
     setEditingLink(link);
@@ -231,14 +247,13 @@ export default function HeaderMenu({ sections }) {
                         //   />
                         // </div> 
                       }
-                      {
+                         {
                          <Switch
                           checked={link.is_visible}
-                          onChange={() => toggleVisibility(link.id, link.is_visible)}
+                          // onChange={() => toggleVisibility(link.id, link.is_visible)}
+                           onChange={() => handleToggleConfirm(link.id, link.is_visible, link.label)}
                         />
-                      }
-                         
-
+                        } 
                        
                         <span style={{ fontSize: "14px", fontWeight: "500" }}>
                           {link.is_visible ? "Show" : "Hide"}
@@ -283,7 +298,8 @@ export default function HeaderMenu({ sections }) {
                         <div className="d-flex gap-2 purpleColor" style={{ width: "85px" }}>
                           <Switch
                             checked={sub.is_visible}
-                            onChange={() => toggleVisibility(sub.id, sub.is_visible)}
+                            // onChange={() => toggleVisibility(sub.id, sub.is_visible)}
+                             onChange={() => handleToggleConfirm(sub.id, sub.is_visible, sub.label)}
                           />
                           <span style={{ fontSize: "14px", fontWeight: "500" }}>
                             {sub.is_visible ? "Show" : "Hide"}

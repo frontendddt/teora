@@ -1,12 +1,17 @@
+
+// /app/admin/pageadd/page.jsx
+
 'use client';
+import dynamic from 'next/dynamic'; 
+const MyEditor = dynamic(() => import('@/component_admin/MyEditor'), { ssr: false }); 
 import { MdOutlineEditNote } from "react-icons/md";
 import { RiDeleteBin6Line } from "react-icons/ri";
-
 import { useState, useEffect } from "react";
-import MyEditor from "@/component_admin/MyEditor";
+import Swal from 'sweetalert2';
+// import MyEditor from "@/component_admin/MyEditor";
  
 const selectedMenu = [
-    { label: 'Main Menu', value: 'mainMenu' },
+    // { label: 'Main Menu', value: 'mainMenu' },
      { label: 'About', value: 'about' },
     { label: 'Why Us', value: 'whyus' },
     { label: 'SOLAQ', value: 'solaq' },
@@ -21,7 +26,7 @@ const PageAdd = () =>
     const [metaTitle, setMetaTitle] = useState('');
     const [editorData, setEditorData] = useState('');
     const [metaDescription, setMetaDescription] = useState('');
-    const [selected, setSelected] = useState('mainMenu');
+    const [selected, setSelected] = useState('about');
     const [bannerFile, setBannerFile] = useState(null);
     const [footerOptions, setFooterOptions] = useState({
         footerNavigation: false,
@@ -73,6 +78,20 @@ const PageAdd = () =>
     const handelSubmitNewPage = async (e) =>
     {
         e.preventDefault();
+
+         const confirmResult = await Swal.fire({
+                icon: 'question',
+                title: isEditing ? 'Are you sure you want to update this page?' : 'Are you sure you want to create this page?',
+                showCancelButton: true,
+                confirmButtonText: isEditing ? 'Yes, Update it!' : 'Yes, Create it!',
+                cancelButtonText: 'Cancel',
+                customClass: {
+                title: 'swal-title-md',
+                }
+            });
+        
+        if(!confirmResult.isConfirmed) return;
+
          const banner = await uploadBanner();
          const slug = pageTitle.trim().toLowerCase().replace(/\s+/g, '-');
 
@@ -105,8 +124,17 @@ const PageAdd = () =>
         // Reset form
         setPageTitle(''); setMetaTitle(''); setMetaDescription(''); setEditorData('');
         setBannerFile(null); setIsEditing(false); setEditSlug(null);
-         await fetchPages();
-         alert(isEditing ? 'Page updated successfully' : 'Page created successfully');
+        await fetchPages(); 
+          Swal.fire({
+            icon: 'success',
+            title: isEditing ? 'Page updated successfully' : 'Page created successfully',
+            timer: 2000,
+            showConfirmButton: false,
+            customClass: {
+            title: 'swal-title-md',
+            },
+        });
+
     }
 
 
@@ -129,21 +157,50 @@ const PageAdd = () =>
                 });
                 setIsEditing(true);
                 setEditSlug(fullPage.slug);
-                window.scrollTo(0, 0); // scroll up to the form
-
+                // window.scrollTo(0, 0); 
+             
         }catch(error){
               console.error("Failed to load page for editing", error);
-              alert("Failed to load page details. Try again.");
+              Swal.fire({
+                icon: 'error',
+                title: 'Failed to load page details',
+                text: 'Try again later.',
+                 customClass: {
+                title: 'swal-title-md',  
+               },
+            });
         }
  
       
     };
 
     // delete handal
-    const handleDelete = async (slug) => {
-       if (!confirm("Are you sure you want to delete this page?")) return;
-       await fetch(`/api/pages/${slug}`, { method: 'DELETE' });
-       await fetchPages();
+    const handleDelete = async (slug) => { 
+       const result = await Swal.fire({
+        title: 'Are you sure?',
+        text: "This page will be permanently deleted!",
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#d33',
+        cancelButtonColor: '#3085d6',
+        confirmButtonText: 'Yes, delete it!',
+        customClass: {
+                title: 'swal-title-md',  
+            },
+        });
+
+        if (!result.isConfirmed) return;
+        await fetch(`/api/pages/${slug}`, { method: 'DELETE' });
+        await fetchPages();
+        Swal.fire({
+            icon: 'success',
+            title: 'Page deleted!',
+            showConfirmButton: false,
+            timer: 1500,
+            customClass: {
+                title: 'swal-title-md',  
+            },
+        });
     };
 
     // cleare
@@ -168,7 +225,8 @@ const PageAdd = () =>
                                         className="form-input"
                                         placeholder="page title...! "
                                         value={pageTitle}
-                                        onChange={(e) => setPageTitle(e.target.value.trim())}
+                                        onChange={(e) => setPageTitle(e.target.value)}
+                                        required
                                     ></input>
                                 </div>
 
@@ -191,6 +249,7 @@ const PageAdd = () =>
                                         placeholder="Add Meta Tag"
                                         value={metaTitle}
                                         onChange={(e) => setMetaTitle(e.target.value)}
+                                        required
                                     ></input>
                                 </div>
 
@@ -200,6 +259,7 @@ const PageAdd = () =>
                                         placeholder="Meta discreptions"
                                         value={metaDescription}
                                         onChange={(e) => setMetaDescription(e.target.value)}
+                                        required
                                     ></textarea>
                                 </div>
                             </div>
@@ -343,7 +403,7 @@ const PageAdd = () =>
                             </tbody>
                           </table>
                         </div>
-                      </div>
+                </div>
 
             </section>
         </>
